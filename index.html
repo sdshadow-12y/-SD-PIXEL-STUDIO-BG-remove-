@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <title>ClearCut · Background Remover</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="ClearCut home">
+          <span class="brand-mark">C</span>
+          <span>clearcut</span>
+        </a>
+        <span class="local-tag"><i></i> Runs in your browser</span>
+      </header>
+
+      <main class="page">
+        <section class="intro">
+          <p class="eyebrow">AI IMAGE TOOL</p>
+          <h1>Remove the background.<br><span>Keep what matters.</span></h1>
+          <p class="subhead">Clean cutouts in a few clicks. Your images stay on this device.</p>
+        </section>
+
+        <section class="workspace">
+          <div class="upload-panel" id="dropZone">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden />
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h2>Drop your images here</h2>
+            <p>or choose files from your device</p>
+            <button class="primary-btn" id="chooseBtn">Choose images</button>
+            <span class="hint">JPG, PNG or WebP · Up to 40 images per batch</span>
+          </div>
+
+          <div class="toolbar hidden" id="toolbar">
+            <div class="file-count"><strong id="fileCount">0 images</strong><span>ready to process</span></div>
+            <div class="toolbar-actions">
+              <label class="color-control" for="bgColor">
+                <span>JPG background</span>
+                <input id="bgColor" type="color" value="#ffffff" />
+              </label>
+              <button class="text-btn" id="clearBtn">Clear all</button>
+              <button class="primary-btn" id="processBtn">Remove backgrounds</button>
+            </div>
+          </div>
+
+          <div class="progress-wrap hidden" id="progressWrap">
+            <div class="progress-copy"><span id="progressLabel">Preparing AI model…</span><span id="progressPercent">0%</span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </div>
+
+          <div class="status hidden" id="status" role="status"></div>
+          <div class="results-grid" id="results"></div>
+        </section>
+
+        <footer>
+          <span>Simple by design.</span>
+          <span>PNG keeps transparency · JPG uses your chosen colour</span>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
